@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container" style="max-width:700px;">
+  <h3>Add Question to Quiz #{{ quiz_id }}</h3>
+  <form method="POST" action="{{ url_for('add_question', quiz_id=quiz_id) }}">
+    <div class="form-group">
+      <label>Question:</label>
+      <input type="text" name="question" class="form-control" required>
+      <label>Option A:</label>
+      <input type="text" name="A" class="form-control" required>
+      <label>Option B:</label>
+      <input type="text" name="B" class="form-control" required>
+      <label>Option C:</label>
+      <input type="text" name="C" class="form-control" required>
+      <label>Option D:</label>
+      <input type="text" name="D" class="form-control" required>
+      <label>Correct Option:</label>
+      <input type="text" name="Correct_answer" class="form-control" required>
+      <label>Marks:</label>
+      <input type="number" name="marks" class="form-control" value="1">
+    </div>
+    <button type="submit" class="btn btn-success">Add Question</button>
+  </form>
+</div>
+{% endblock %}

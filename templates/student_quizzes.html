@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+  <h2>Available Quizzes</h2>
+  {% if quizzes %}
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Quiz Name</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for quiz in quizzes %}
+      <tr>
+        <td>{{ quiz[1] }}</td>
+        <td>{{ quiz[2] }}</td>
+        <td>{{ quiz[3] }}</td>
+        <td>
+          <a href="/instructions?quiz_id={{ quiz[0] }}" class="btn btn-primary">Take Quiz</a>
+          <a href="/quiz/{{ quiz[0] }}/details" class="btn btn-outline-primary btn-sm">Leaderboard</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div>No active quizzes available.</div>
+  {% endif %}
+</div>
+{% endblock %}

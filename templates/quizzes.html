@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Available Quizzes</h2>
+<table class="table">
+    <thead><tr><th>Name</th><th>Start</th><th>End</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for q in quizzes %}
+        <tr>
+            <td>{{ q.name }}</td>
+            <td>{{ q.start }}</td>
+            <td>{{ q.end }}</td>
+            <td>
+                <a href="{{ url_for('download_leaderboard_details', quiz_id=q.id) }}" class="btn btn-success">Download Leaderboard</a>
+                <a href="/quiz/{{ q.id }}/details" class="btn btn-primary btn-sm">Details</a>
+                {% if q.can_add %}
+                  <a href="{{ url_for('add_question', quiz_id=q.id) }}" class="btn btn-info btn-sm">Add Questions</a>
+                {% else %}
+                  <button class="btn btn-secondary btn-sm" disabled>Closed</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

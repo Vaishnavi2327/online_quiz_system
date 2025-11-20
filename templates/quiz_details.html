@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Leaderboard for Quiz {{ quiz_id }}</h3>
+<table class="table">
+    <tr><th>Name</th><th>Roll Number</th><th>Marks</th></tr>
+    {% for entry in leaderboard %}
+    <tr>
+        <td>{{ entry[0] }}</td>
+        <td>{{ entry[1] }}</td>
+        <td>{{ entry[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<h2>Questions for Quiz #{{ quiz_id }}</h2>
+<table class="table">
+  <tr>
+    <th>Q No</th>
+    <th>Question</th>
+    <th>A</th>
+    <th>B</th>
+    <th>C</th>
+    <th>D</th>
+    <th>Correct</th>
+    <th>Marks</th>
+    <th>Actions</th>
+  </tr>
+  {% for q in questions %}
+  <tr>
+    <td>{{ q[0] }}</td>
+    <td>{{ q[1] }}</td>
+    <td>{{ q[2] }}</td>
+    <td>{{ q[3] }}</td>
+    <td>{{ q[4] }}</td>
+    <td>{{ q[5] }}</td>
+    <td>{{ q[6] }}</td>
+    <td>{{ q[7] }}</td>
+    <td>
+      <a href="{{ url_for('edit_question', quiz_id=quiz_id, q_no=q[0]) }}" class="btn btn-warning btn-sm">Edit</a>
+      <!-- Optionally, add a view details link or modal as needed -->
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

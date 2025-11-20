@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Portal</h2>
+<p>Welcome {{ username }}</p>
+{% if period %}
+<p>Test period: {{ period[0] }} — {{ period[1] }}</p>
+{% endif %}
+<p><a href="{{ url_for('instructions') }}">Instructions & Start Test</a></p>
+{% endblock %}

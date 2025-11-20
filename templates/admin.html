@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin - Leaderboard</h2>
+
+<!-- Add the download button -->
+<a href="{{ url_for('download_leaderboard') }}" class="button is-primary" style="margin-bottom: 20px;">
+  Download Leaderboard Excel
+</a>
+
+<table>
+  <tr>
+    <th>Full Name</th>
+    <th>Username</th>
+    <th>Marks</th>
+  </tr>
+  {% for row in leaderboard %}
+  <tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

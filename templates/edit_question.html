@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Question {{ question[0] }}</h2>
+<form method="POST">
+  Question: <input name="question" value="{{ question[1] }}" style="width:80%"><br>
+  A: <input name="A" value="{{ question[2] }}"><br>
+  B: <input name="B" value="{{ question[3] }}"><br>
+  C: <input name="C" value="{{ question[4] }}"><br>
+  D: <input name="D" value="{{ question[5] }}"><br>
+  Correct: <input name="Correct_answer" value="{{ question[6] }}"><br>
+  Marks: <input name="marks" value="{{ question[7] }}" type="number"><br>
+  <button type="submit">Save</button>
+</form>
+<p><a href="{{ url_for('see_questions') }}">Back</a></p>
+{% endblock %}

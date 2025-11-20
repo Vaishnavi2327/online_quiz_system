@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Questions</h2>
+<table>
+  <tr><th>Q No</th><th>Question</th><th>Correct</th><th>Marks</th><th>Actions</th></tr>
+  {% for q in questions %}
+  <p>q_no={{ q[0] }}, quiz_id={{ q[1] }}</p>
+  <tr>
+    <td>{{ q[0] }}</td>
+    <td>{{ q[2] }}</td>
+    <td>{{ q[7] }}</td>
+    <td>{{ q[8] }}</td>
+    <td>
+      <a href="{{ url_for('edit_question', quiz_id=q[1], q_no=q[0]) }}">Edit</a>
+
+      <form style="display:inline" method="POST" action="{{ url_for('delete_question', quiz_id=q[1], q_no=q[0]) }}">
+        <button onclick="return confirm('Delete?')" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a href="{{ url_for('ps_portal') }}">Back</a></p>
+{% endblock %}

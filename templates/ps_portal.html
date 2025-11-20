@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block title %}Paper Setter Portal{% endblock %}
+
+{% block content %}
+
+<!-- QUIZ MANAGEMENT BUTTONS -->
+<div style="margin-bottom:30px; text-align:center;">
+  <a href="/create_quiz" class="btn btn-primary" style="margin-right:10px;">Create New Quiz</a>
+  <a href="/quizzes" class="btn btn-info">Show All Quizzes</a>
+</div>
+
+<div class="container">
+
+  <div class="row">
+    <div class="col-md-6 col-md-offset-3">
+      <!-- Add Question Form -->
+      <form action="/ps_portal" method="POST">
+        <div class="form-group"></div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
