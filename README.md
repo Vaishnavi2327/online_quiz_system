@@ -1,4 +1,4 @@
-# 🧠 Online Quiz System (Flask + MySQL)
+#Online Quiz System (Flask + MySQL)
 
 A **web-based Quiz and Leaderboard System** designed for educational institutions.  
 It supports secure institute-only registration, time-bound quizzes, automated scoring, and real-time leaderboards — built using **Flask** and **MySQL**.
